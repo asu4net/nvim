@@ -25,10 +25,10 @@ vim.opt.softtabstop = 4
 vim.opt.tabstop     = 4
 vim.opt.shiftwidth  = 4
 
--- Highlighy jai the same way odin does.
+-- Highlighy jai as plain text.
 vim.filetype.add({
   extension = {
-    jai = "odin",
+    jai = "jai",
   },
 })
 
