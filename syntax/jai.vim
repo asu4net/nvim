@@ -4,8 +4,8 @@ if exists("b:current_syntax")
 endif
 
 " 1. Exact words (Keywords, types, booleans)
-syntax keyword jaiKeyword if else while for return struct enum #run ifx then 
-syntax keyword jaiType int float string bool void s8 s16 s32 s64 u8 u16 u32 u64 float32 float64
+syntax keyword jaiKeyword if else while for return struct enum #run ifx then inline continue break xx in out using defer
+syntax keyword jaiType int float string bool void s8 s16 s32 s64 u8 u16 u32 u64 float32 float64 vec2 vec4 vec3
 syntax keyword jaiBoolean true false null
 
 " 2. Patterns using Regex (Numbers, function calls, operators)
