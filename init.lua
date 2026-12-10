@@ -1,17 +1,14 @@
 vim.g.mapleader = " "
-vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor"
 
 local function apply_cursor_color()
-  vim.api.nvim_set_hl(0, "Cursor", { fg = "#000000", bg = "#91fa92" })
+    vim.opt.guicursor:append("a:Cursor")
+    vim.api.nvim_set_hl(0, "Cursor", { fg = "#000000", bg = "#91fa92" })
 end
 
 apply_cursor_color()
 
-vim.api.nvim_create_autocmd("ColorScheme", {
-    pattern = "*",
-    callback = function()
-	apply_cursor_color()
-    end,
+vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
+    callback = apply_cursor_color
 })
 
 -- Always block cursor
