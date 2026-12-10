@@ -1,18 +1,25 @@
 vim.g.mapleader = " "
 
-local function apply_cursor_color()
-    vim.opt.guicursor:append("a:Cursor")
+local blink_enabled = false
+local blink_wait    = 700
+local blink_on      = 250
+local blink_off     = 400
+
+local function apply_cursor_settings()
     vim.api.nvim_set_hl(0, "Cursor", { fg = "#000000", bg = "#91fa92" })
+    if blink_enabled then
+        local blink_cfg = string.format("blinkwait%d-blinkon%d-blinkoff%d", blink_wait, blink_on, blink_off)
+        vim.opt.guicursor = "a:block-" .. blink_cfg .. "-Cursor/lCursor"
+    else
+        vim.opt.guicursor = "a:block-blinkon0-Cursor/lCursor"
+    end
 end
 
-apply_cursor_color()
+apply_cursor_settings()
 
 vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
-    callback = apply_cursor_color
+    callback = apply_cursor_settings
 })
-
--- Always block cursor
-vim.opt.guicursor = ""
 
 -- Centered scrolling
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
