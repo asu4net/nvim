@@ -1,4 +1,21 @@
 vim.g.mapleader = " "
+vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor"
+
+local function apply_cursor_color()
+  vim.api.nvim_set_hl(0, "Cursor", { fg = "#000000", bg = "#91fa92" })
+end
+
+apply_cursor_color()
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern = "*",
+    callback = function()
+	apply_cursor_color()
+    end,
+})
+
+-- Always block cursor
+vim.opt.guicursor = ""
 
 -- Centered scrolling
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
